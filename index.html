@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdul Wasy Khanzada | AI student & developer</title>
+<meta name="description" content="Projects, competitions and background of Abdul Wasy Khanzada, an artificial intelligence student at FAST-NUCES Karachi.">
+<link rel="stylesheet" href="studio.css">
+<body><main id="top"><div class="wrap">
+<header><a class="brand" href="#top" aria-label="Abdul Wasy home">AW<b>.</b></a>
+<nav><a href="#work">Work</a><a href="#skills" id="skillsLink">Skills</a><a href="#about">About</a></nav>
+<a class="pill" href="#contact">Let’s talk</a></header>
+
+<section class="hero">
+<div><div class="tag">AI student &amp; developer</div>
+<h1>Abdul Wasy<br>Khanzada<b>.</b></h1>
+<p class="intro">I study <strong>Artificial Intelligence at FAST-NUCES Karachi</strong> and build interactive projects with C and Python.</p>
+<div class="actions"><a class="pill primary" href="#work">View my work</a><a class="social" href="https://www.linkedin.com/in/wasaykhz"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><path fill="#101011" d="M5 9h3v10H5zm1.5-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 1 1 0-3.6M10 9h3v1.4C15 7.5 20 8 20 13v6h-3v-5c0-3.4-4-3.4-4 0v5h-3z"/></svg>LinkedIn</a></div></div>
+<div class="art"><div class="sun"></div>
+<svg viewBox="0 0 500 500" aria-hidden="true"><g transform="rotate(-31 250 250)" fill="none" stroke="#ff875b" stroke-width=".85"><ellipse cx="250" cy="250" rx="281" ry="127"/><circle cx="531" cy="250" r="6" fill="#ff6029"/><circle cx="-31" cy="250" r="4" fill="#ff6029"/></g></svg>
+<img width="1254" height="1254" src="portrait.svg" fetchpriority="high" alt="Black and white portrait of Abdul Wasy Khanzada"></div>
+</section>
+<div class="bar"><span><i></i>Karachi, Pakistan</span><span id="time">Pakistan Standard Time</span></div>
+</div>
+<section id="work" class="wrap" tabindex="-1"><span id="skills"></span>
+<div class="tag">Interactive portfolio</div><h2>Explore my work<b>.</b></h2>
+<div class="showcase">
+<div class="categories" role="group" aria-label="Browse by category"><button aria-pressed="true">Projects</button><button aria-pressed="false">Skills</button><button aria-pressed="false">Achievements</button></div>
+<div class="exhibit"><canvas width="500" height="430" role="img" aria-label="Rotatable 3D illustration"></canvas>
+<div class="controls"><button id="pause">Pause motion</button><button id="turn" aria-label="Rotate model">Rotate</button></div></div>
+<div class="choices"><div id="items" role="group" aria-label="Choose an illustration"></div><p id="caption" aria-live="polite"></p></div>
+</div></section>
+<section id="about" class="wrap split" style="border-top:1px solid var(--line)"><div><div class="tag">About me</div><h2>Background<b>.</b></h2><p class="bio">I’m working towards a career in AI engineering. I like problems I can see and test, from a chemistry prototype to a puzzle on screen.</p></div>
+<div><article><small>Expected 2030</small><h3>BS Artificial Intelligence</h3>FAST-NUCES, Karachi</article><article><small>Completed 2026</small><h3>Intermediate, Pre-Engineering</h3>Mazhar Muslim School and College, Gambat</article>
+</div></section>
+</main><footer id="contact"><div class="wrap"><h2>Let’s talk.</h2><a class="mail" href="mailto:abdulwasaykz20@gmail.com">abdulwasaykz20@gmail.com</a>
+<div class="row"><div class="links"><a href="https://www.linkedin.com/in/wasaykhz">LinkedIn</a><a href="https://github.com/Wasaykhz">GitHub</a></div><a href="#top">Back to top</a></div></div></footer>
+<script>
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function tick(){document.querySelector('#time').textContent=clock.format(new Date())+' PKT'}tick();setInterval(tick,1000);
+</script><script src="geometry.js"></script><script src="scenes.js"></script><script src="ink.js"></script></body></html>
