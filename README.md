@@ -1,33 +1,44 @@
 # Abdul Wasy Khanzada · Portfolio
 
-A static portfolio with nine interactive illustrations, a liquid cursor effect, and responsive layouts. The animations run in JavaScript and CSS. No installation, build command, or API key is required.
+I’m an artificial intelligence student at FAST-NUCES Karachi. This portfolio presents my projects, skills, and achievements through nine interactive 3D illustrations, including a rotating cube inspired by my first-semester C and raylib project.
 
-## Preview locally
+[GitHub](https://github.com/Wasaykhz) · [LinkedIn](https://www.linkedin.com/in/wasaykhz)
 
-Clone this repository or extract its ZIP, then open `index.html` in a browser. Keep all the files together.
+## Explore the site
 
-## Publish on GitHub Pages
+- Choose **Projects**, **Skills**, or **Achievements**, then hover, tap, or focus on an item to change the illustration.
+- Drag a model to turn it, or use the **Rotate** button.
+- Select **Pause motion** to stop automatic movement and the liquid cursor effect. The site also respects the device’s reduced-motion preference.
 
-1. Review the email address, LinkedIn link, and GitHub link in `index.html`. The edited portrait is a downloadable asset on the published site.
-2. Check that GitHub Pages is available for the repository’s visibility and your account plan.
-3. Keep the portfolio files together in the root of the `main` branch.
-4. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, then click **Save**. If you used another branch, select that branch instead.
-5. When deployment finishes, open the site link in **Settings → Pages**. Test the portrait, navigation, all three categories, and the Rotate and Pause controls.
+## Run locally
 
-[GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Clone this repository or download and extract the ZIP. Open `index.html` in your browser. The site uses HTML, CSS, JavaScript, SVG, and Canvas. It needs no package installation, environment variables, or build step.
 
-## Edit the portfolio
+## Deploy on Vercel
 
-| File | Contents |
+Import [Wasaykhz/portfolio](https://github.com/Wasaykhz/portfolio) in [Vercel](https://vercel.com/new) and use the following settings.
+
+| Setting | Value |
 | --- | --- |
-| `index.html` | Page structure, introduction, education, contact links, Karachi clock, and inline SVG artwork |
-| `studio.css` | Colours, layout, portrait styling, ink highlights, and responsive rules |
-| `portrait.svg` | Transparent monochrome portrait in a blazer. The original PNG is embedded as a data URL in the SVG. To replace it with a PNG file, update the image path in `index.html`. |
-| `geometry.js` | Project, skill, and achievement text, 3D shapes, and scene drawing functions |
-| `scenes.js` | Scene selection, animation, resizing, drag rotation, keyboard focus, and reduced motion |
-| `ink.js` | Liquid ink trail, speed response, droplet separation, and idle fade |
-| `.nojekyll` | Static hosting marker for GitHub Pages |
+| Production branch | `main` |
+| Framework preset | Other |
+| Root directory | Repository root (`./`) |
+| Build command | Enable Override and leave the field empty |
+| Output directory | Keep the default (repository root) |
 
-Keep the script order in `index.html` when editing. On desktop, move the mouse across the heading to see the ink trail. It is disabled with reduced motion, on touch input, and while the motion control is paused.
+Select **Deploy**. Once the deployment finishes, open the preview and check the portrait, the three categories, and the rotation controls.
 
-The local asset paths are relative so they also work under a repository subdirectory.
+[Vercel documentation for static sites](https://vercel.com/docs/builds/configure-a-build#skip-build-step)
+
+## Source files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Introduction, navigation, education, contact links, and Karachi clock |
+| `studio.css` | Typography, responsive layout, and interactive highlights |
+| `portrait.svg` | Portrait with the original PNG embedded as a data URL |
+| `geometry.js` | Portfolio entries, 3D shapes, and drawing functions |
+| `scenes.js` | Scene selection, animation, dragging, keyboard controls, and reduced motion |
+| `ink.js` | Mouse trail, ink droplets, and fade effect |
+
+To edit a project description, find its entry in the `content` array in `geometry.js`. Keep the scripts in their current order in `index.html` so the scene controls load after the drawing functions.
