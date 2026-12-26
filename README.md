@@ -2,7 +2,7 @@
 
 I’m an artificial intelligence student at FAST-NUCES Karachi. This portfolio presents my projects, skills, and achievements through nine interactive 3D illustrations, including a rotating cube inspired by my first-semester C and raylib project.
 
-[GitHub](https://github.com/Wasaykhz) · [LinkedIn](https://www.linkedin.com/in/wasaykhz)
+**[Live portfolio](https://wasaykhz.vercel.app)** · [GitHub](https://github.com/Wasaykhz) · [LinkedIn](https://www.linkedin.com/in/wasaykhz)
 
 ## Explore the site
 
