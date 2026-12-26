@@ -4,13 +4,13 @@ A static portfolio with nine interactive illustrations, a liquid cursor effect, 
 
 ## Preview locally
 
-Extract the ZIP and open `index.html` in a browser. Keep all the files together.
+Clone this repository or extract its ZIP, then open `index.html` in a browser. Keep all the files together.
 
 ## Publish on GitHub Pages
 
 1. Review the email address, LinkedIn link, and GitHub link in `index.html`. The edited portrait is a downloadable asset on the published site.
-2. Create a GitHub repository or open the one you want to use for this portfolio.
-3. Upload the extracted files to the top level of the repository. Make sure `index.html` is visible at the top level alongside `studio.css`. Commit the files to `main`.
+2. Check that GitHub Pages is available for the repository’s visibility and your account plan.
+3. Keep the portfolio files together in the root of the `main` branch.
 4. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, then click **Save**. If you used another branch, select that branch instead.
 5. When deployment finishes, open the site link in **Settings → Pages**. Test the portrait, navigation, all three categories, and the Rotate and Pause controls.
 
@@ -22,7 +22,7 @@ Extract the ZIP and open `index.html` in a browser. Keep all the files together.
 | --- | --- |
 | `index.html` | Page structure, introduction, education, contact links, Karachi clock, and inline SVG artwork |
 | `studio.css` | Colours, layout, portrait styling, ink highlights, and responsive rules |
-| `portrait.png` | Transparent monochrome portrait in a blazer. Replace this with a square transparent PNG to change the photo. |
+| `portrait.svg` | Transparent monochrome portrait in a blazer. The original PNG is embedded as a data URL in the SVG. To replace it with a PNG file, update the image path in `index.html`. |
 | `geometry.js` | Project, skill, and achievement text, 3D shapes, and scene drawing functions |
 | `scenes.js` | Scene selection, animation, resizing, drag rotation, keyboard focus, and reduced motion |
 | `ink.js` | Liquid ink trail, speed response, droplet separation, and idle fade |
