@@ -3,6 +3,10 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const categories=[...document.querySelectorAll('.categories button')];
 let scene='cube',paused=motion.matches,visible=false,t=0,spin=0,pitch=0,zoom=1,drag=null,frame=0,last=0;
 let desiredSpin=0,desiredPitch=0,selected=-1;
+const projectSources = {
+ cube: 'https://github.com/Wasaykhz/RUBIK-CUBE-GAME',
+ web: 'https://github.com/Wasaykhz/portfolio'
+};
 function select(button,item){
  for(const b of $('#items').children)b.setAttribute('aria-pressed',b===button);
  if(scene!==item[2]){
@@ -10,7 +14,18 @@ function select(button,item){
    desiredSpin=desiredPitch=spin=pitch=0;
  }
  scene=item[2];canvas.setAttribute('aria-label',item[0]+' — draggable 3D illustration');
- $('#caption').textContent=item[1];requestPaint()
+ const caption = $('#caption');
+ caption.textContent = item[1];
+ if (projectSources[scene]) {
+   const source = document.createElement('a');
+   source.href = projectSources[scene];
+   source.className = 'pill';
+   source.textContent = 'View source on GitHub ↗';
+   source.setAttribute('aria-label', 'View source on GitHub for ' + item[0]);
+   source.style.marginTop = '1rem';
+   caption.append(document.createElement('br'), source);
+ }
+ requestPaint();
 }
 function category(index){
  if(index===selected){select($("#items").firstElementChild,content[index][0]);return}
