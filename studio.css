@@ -100,6 +100,7 @@ button:active,.pill:active{transform:scale(.97)}
  .controls button{font-size:.87rem}
  .choices{padding-top:1.1rem;width:100%}
  #items{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem}
+ #items button:last-child:nth-child(odd){grid-column:1/-1}
  #items button{font-size:1rem;letter-spacing:-.025em;justify-content:center;text-align:center;min-height:48px;padding:.35rem .3rem;line-height:1.2}
  .ink-label:before{inset:-.22em -.3em}
  #caption{font-size:1rem;max-width:46ch;margin:1rem auto 0;min-height:8em}
