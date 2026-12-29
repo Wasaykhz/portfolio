@@ -6,7 +6,7 @@ const content=[
 ['MySQL & Access','I work with relational databases in MySQL and Microsoft Access, organising records into tables and writing queries to connect them.','database'],
 ['NumPy & pandas','To solve complex data problems, I use pandas to clean and combine datasets and NumPy to compare values across arrays.','bars'],
 ['Communication & teamwork','I’ve presented science projects to judges, led a programming team and represented classmates in conversations with school staff.','sound']],
-[['IMLC 2026','The International Machine Learning Competition (IMLC) is my first machine learning marathon. I passed the Qualification Round and advanced to the Pre-Final Round. The competition is still underway.','imlc'],
+[['IMLC 2026','Advanced past the Qualification Round of the International Machine Learning Competition (IMLC), an academic contest centered on machine learning theory, mathematics, and research analysis. Currently competing in the Pre-Final Round.','imlc'],
 ['Coders Cup K26','I reached the final and placed 13th in my first competitive programming contest.','cup'],
 ['Science exhibitions','I presented prototypes twice at Gambat Institute of Medical Sciences. My carbon dioxide production project earned second place at a regional science competition.','co2'],
 ['Class representative','For four years at Mazhar Muslim School and College, I coordinated class schedules, helped organise student events and represented my classmates.','team']]];
