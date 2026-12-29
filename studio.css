@@ -20,7 +20,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:min(8.12vw,130px);letter-spacing:-.063em;line-height:.93;margin:.26em 0 .3em -.05em}
 .intro{font-size:clamp(1.12rem,1.48vw,1.55rem);max-width:23em;color:#bcbcbc;line-height:1.55;letter-spacing:-.018em}
 .intro strong{color:var(--paper);font-weight:500}
-.actions{justify-content:start;gap:1.6em;margin-top:2.1rem}
+.actions{justify-content:start;flex-wrap:wrap;gap:1rem;margin-top:2.1rem}
 .actions .primary{padding:1em 1.8em}
 .social{display:inline-flex;align-items:center;gap:.6rem;font-weight:600}
 .art{position:relative;width:111%;margin-left:-6%;aspect-ratio:1;z-index:-1;overflow:hidden}
@@ -48,7 +48,7 @@ footer .row{margin-top:5rem;border-top:1px solid #1116;padding-top:2rem}
 .art .sun{inset:12% 8% 4%}
 .art .sun:after{mask-image:linear-gradient(125deg,#000,transparent 45%,#000)}
 #work{border-top:1px solid var(--line);position:relative;outline:none}
-#skills{position:absolute;top:0}
+#skills,#achievements{position:absolute;top:0}
 .showcase{display:grid;grid-template-columns:45% 50%;grid-template-rows:auto 1fr;column-gap:5%;min-height:min(43vw,675px)}
 .categories,.controls{display:flex;gap:.6rem;flex-wrap:wrap}
 .categories button,.controls button{min-height:44px;padding:.65em 1em;font-size:.9rem}
@@ -116,6 +116,9 @@ button:active,.pill:active{transform:scale(.97)}
  .bar{font-size:.75rem}.hero{gap:2rem}
  #work .tag{font-size:.78rem}
  #items button{font-size:clamp(.9rem,4vw,1rem)}
+ .hero .actions{gap:.8rem;justify-content:flex-start}
+ .hero .actions .pill{font-size:clamp(.8rem,3.7vw,.94rem);padding:.85em 1.1em;min-height:44px}
+ .hero .social{flex-basis:100%}
 }
 @media(max-width:375px){
  header{height:64px;gap:.2rem}.wrap{width:92%}nav{gap:.55rem;font-size:.84rem}
