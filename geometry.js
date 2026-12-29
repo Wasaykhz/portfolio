@@ -4,12 +4,11 @@ const content=[
 [['C, C++ & Python','I use C for graphics and puzzle logic, practise programming in C++, and work with collections and data in Python.','chip'],
 ['AI fundamentals','At FAST-NUCES Karachi, I’m studying artificial intelligence. I’m interested in how simple operations on data combine to produce a prediction.','net'],
 ['MySQL & Access','I work with relational databases in MySQL and Microsoft Access, organising records into tables and writing queries to connect them.','database'],
-['NumPy & pandas','To solve complex data problems, I use pandas to clean and combine datasets and NumPy to compare values across arrays.','bars'],
-['Communication & teamwork','I’ve presented science projects to judges, led a programming team and represented classmates in conversations with school staff.','sound']],
+['NumPy, pandas & Excel','I use pandas to clean and combine datasets, NumPy to compare values across arrays and Microsoft Excel to summarise and analyse the results.','bars'],
+['Communication & teamwork','I’ve presented science projects to judges and led a team of three on a programming project.','sound']],
 [['IMLC 2026','Tackled advanced machine learning theory and mathematical problem sets in the International Machine Learning Competition (IMLC), marking my debut in a global academic challenge.','imlc'],
 ['Coders Cup K26','I reached the final and placed 13th in my first competitive programming contest.','cup'],
-['Science exhibitions','I presented prototypes twice at Gambat Institute of Medical Sciences. My carbon dioxide production project earned second place at a regional science competition.','co2'],
-['Class representative','For four years at Mazhar Muslim School and College, I coordinated class schedules, helped organise student events and represented my classmates.','team']]];
+['Science exhibitions','I presented prototypes twice at Gambat Institute of Medical Sciences. My carbon dioxide production project earned second place at a regional science competition.','co2']]];
 const C='#ff6029',W='#fff1dc',D='#35353d',B='#18191e',G='#909198',tau=Math.PI*2,{cos,sin}=Math;
 let queue=[],yaw,tilt;
 function point([x,y,z]){
@@ -98,9 +97,9 @@ function build(){
  box(0,10,0,256,40,256,D);box(0,-20,0,188,20,188,B);
  const base=queue;queue=[];for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)box(i*32,-38-10*sin(t*2+i+j),j*32,27,16,27,i===j?W:C);if(sin(tilt)<-.04)for(const part of queue)part[0]+=300;else if(sin(tilt)>.04)for(const part of queue)part[0]-=300;queue.push(...base)
  }
- if(scene==='net'||scene==='team'){
- const layers=scene==='net'?[4,6,4,2]:[2,3,2],nodes=layers.map((n,i)=>Array.from({length:n},(_,j)=>[(i-(layers.length-1)/2)*116,(j-(n-1)/2)*(scene==='net'?52:94),40*sin(t+i+j)]));
- nodes.forEach((arr,i)=>arr.forEach((v,j)=>{orb(v,scene==='net'?14:27,(j+i)%2?C:W);if(i)for(const a of nodes[i-1]){rod(a,v,'#ac9d9077',1.5);if(j===i-1)orb(v.map((x,k)=>a[k]+(x-a[k])*(t%1)),5,C)}}))
+ if(scene==='net'){
+ const layers=[4,6,4,2],nodes=layers.map((n,i)=>Array.from({length:n},(_,j)=>[(i-(layers.length-1)/2)*116,(j-(n-1)/2)*52,40*sin(t+i+j)]));
+ nodes.forEach((arr,i)=>arr.forEach((v,j)=>{orb(v,14,(j+i)%2?C:W);if(i)for(const a of nodes[i-1]){rod(a,v,'#ac9d9077',1.5);if(j===i-1)orb(v.map((x,k)=>a[k]+(x-a[k])*(t%1)),5,C)}}))
  }
  if(scene==='bars'||scene==='sound'){
  const n=scene==='bars'?7:19;
