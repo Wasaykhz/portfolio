@@ -2,7 +2,7 @@
 
 **[View live portfolio](https://wasaykhz.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/wasaykhz) · [GitHub](https://github.com/Wasaykhz)
 
-I study artificial intelligence at FAST-NUCES Karachi. I built this portfolio around nine interactive 3D illustrations. The opening scene features a rotating cube inspired by the [Rubik’s Cube game](https://github.com/Wasaykhz/RUBIK-CUBE-GAME) my team built in C with raylib.
+I study artificial intelligence at FAST-NUCES Karachi. I built this portfolio around eleven interactive 3D illustrations. The opening scene features a rotating cube inspired by the [Rubik’s Cube game](https://github.com/Wasaykhz/RUBIK-CUBE-GAME) my team built in C with raylib.
 
 [![Portfolio homepage featuring Abdul Wasy Khanzada and the View my work button](https://github.com/user-attachments/assets/10b95c03-9d55-449b-97be-ee79355591b1)](https://wasaykhz.vercel.app)
 
