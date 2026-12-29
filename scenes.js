@@ -16,12 +16,20 @@ function select(button,item){
  scene=item[2];canvas.setAttribute('aria-label',item[0]+' — draggable 3D illustration');
  const caption = $('#caption');
  caption.textContent = item[1];
- if (projectSources[scene]) {
+ const certificate = scene === 'imlc';
+ if (certificate || projectSources[scene]) {
    const source = document.createElement('a');
-   source.href = projectSources[scene];
+   source.href = certificate ? 'IMLC-2026-Certificate.pdf' : projectSources[scene];
    source.className = 'pill';
-   source.textContent = 'View source on GitHub ↗';
-   source.setAttribute('aria-label', 'View source on GitHub for ' + item[0]);
+   if (certificate) {
+     source.textContent = 'View Certificate ↗';
+     source.target = '_blank';
+     source.rel = 'noopener';
+     source.setAttribute('aria-label', 'View Certificate for IMLC 2026 (PDF, opens in a new tab)');
+   } else {
+     source.textContent = 'View source on GitHub ↗';
+     source.setAttribute('aria-label', 'View source on GitHub for ' + item[0]);
+   }
    source.style.marginTop = '1rem';
    caption.append(document.createElement('br'), source);
  }
@@ -36,7 +44,8 @@ function category(index){
    const b=document.createElement('button'),p=document.createElement('span');
    p.className='ink-label';p.textContent=item[0];b.append(p);b.setAttribute('aria-pressed','false');
    function origin(e){const box=p.getBoundingClientRect();p.style.setProperty('--entry',Math.max(0,Math.min(100,(e.clientX-box.left)*100/box.width))+'%')}
-   b.onpointerenter=e=>{origin(e);if(e.pointerType==='mouse'&&!e.buttons)select(b,item)};
+   // Keep the certificate link in place while the pointer crosses the other awards.
+   b.onpointerenter=e=>{origin(e);if(index!==2&&e.pointerType==='mouse'&&!e.buttons)select(b,item)};
    b.onpointerdown=origin;
    b.onfocus=()=>{if(b.matches(':focus-visible'))select(b,item)};
    b.onclick=()=>select(b,item);
@@ -46,6 +55,7 @@ function category(index){
 categories.forEach((b,i)=>b.onclick=()=>category(i));
 function navCategory(){
  if(location.hash==='#skills')category(1);
+ else if(location.hash==='#achievements')category(2);
  else if(location.hash==='#work')category(0)
 }
 window.addEventListener('hashchange',navCategory);
@@ -116,5 +126,5 @@ function visibility(){
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;visibility()}).observe(canvas);
 document.addEventListener('visibilitychange',visibility);
-category(location.hash==='#skills'?1:0);
+category(location.hash==='#achievements'?2:location.hash==='#skills'?1:0);
 $('.hero').onpointermove=e=>{if(!motion.matches&&!paused&&e.pointerType==='mouse')$('.art').style.setProperty('--angle',(e.clientX/innerWidth-.5)*24+'deg')};
