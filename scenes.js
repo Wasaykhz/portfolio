@@ -7,6 +7,10 @@ const projectSources = {
  cube: 'https://github.com/Wasaykhz/RUBIK-CUBE-GAME',
  web: 'https://github.com/Wasaykhz/portfolio'
 };
+const certificates = {
+ imlc: 'IMLC-2026-Certificate.pdf',
+ cup: 'Coders-Cup-2026-Certificate.pdf'
+};
 function select(button,item){
  for(const b of $('#items').children)b.setAttribute('aria-pressed',b===button);
  if(scene!==item[2]){
@@ -16,16 +20,16 @@ function select(button,item){
  scene=item[2];canvas.setAttribute('aria-label',item[0]+' — draggable 3D illustration');
  const caption = $('#caption');
  caption.textContent = item[1];
- const certificate = scene === 'imlc';
+ const certificate = certificates[scene];
  if (certificate || projectSources[scene]) {
    const source = document.createElement('a');
-   source.href = certificate ? 'IMLC-2026-Certificate.pdf' : projectSources[scene];
+   source.href = certificate || projectSources[scene];
    source.className = 'pill';
    if (certificate) {
      source.textContent = 'View Certificate ↗';
      source.target = '_blank';
      source.rel = 'noopener';
-     source.setAttribute('aria-label', 'View Certificate for IMLC 2026 (PDF, opens in a new tab)');
+     source.setAttribute('aria-label', 'View Certificate for ' + item[0] + ' (PDF, opens in a new tab)');
    } else {
      source.textContent = 'View source on GitHub ↗';
      source.setAttribute('aria-label', 'View source on GitHub for ' + item[0]);
