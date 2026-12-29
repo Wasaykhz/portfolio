@@ -3,9 +3,11 @@ const content=[
 ['Personal portfolio','This site pairs HTML and CSS with a small JavaScript renderer. Drag a scene to change its angle, or use Rotate to step around it.','web']],
 [['C, C++ & Python','I use C for graphics and puzzle logic, practise programming in C++, and work with collections and data in Python.','chip'],
 ['AI fundamentals','At FAST-NUCES Karachi, I’m studying artificial intelligence. I’m interested in how simple operations on data combine to produce a prediction.','net'],
-['Data processing','I use Python to organise values, compare them and find patterns in a dataset.','bars'],
+['MySQL & Access','I work with relational databases in MySQL and Microsoft Access, organising records into tables and writing queries to connect them.','database'],
+['NumPy & pandas','To solve complex data problems, I use pandas to clean and combine datasets and NumPy to compare values across arrays.','bars'],
 ['Communication & teamwork','I’ve presented science projects to judges, led a programming team and represented classmates in conversations with school staff.','sound']],
-[['Coders Cup K26','I reached the final and placed 13th in my first competitive programming contest.','cup'],
+[['IMLC 2026','The International Machine Learning Competition (IMLC) is my first machine learning marathon. I passed the Qualification Round and advanced to the Pre-Final Round. The competition is still underway.','imlc'],
+['Coders Cup K26','I reached the final and placed 13th in my first competitive programming contest.','cup'],
 ['Science exhibitions','I presented prototypes twice at Gambat Institute of Medical Sciences. My carbon dioxide production project earned second place at a regional science competition.','co2'],
 ['Class representative','For four years at Mazhar Muslim School and College, I coordinated class schedules, helped organise student events and represented my classmates.','team']]];
 const C='#ff6029',W='#fff1dc',D='#35353d',B='#18191e',G='#909198',tau=Math.PI*2,{cos,sin}=Math;
@@ -37,7 +39,40 @@ function rod(a,b,c,w){
 function orb(v,r,c){
  const p=point(v);queue.push([p[2]+r*.65,()=>{const [x,y]=p,s=r*p[3],g=ctx.createRadialGradient(x-s*.35,y-s*.5,s*.02,x,y,s);g.addColorStop(0,'#fff');g.addColorStop(.28,c);g.addColorStop(.82,c);g.addColorStop(1,'#201711');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,s,0,tau);ctx.fill()}])
 }
+function database(){
+ // Sort each tier as a unit so its top stays above its curved wall.
+ for(let level=-1;level<=1;level++){
+   const y=level*(89+5*sin(t*1.5)),start=queue.length;
+   const rim=h=>Array.from({length:40},(_,i)=>[116*cos(i*tau/40),y+h,116*sin(i*tau/40)]);
+   const top=rim(-34),bottom=rim(34);
+   for(let i=0;i<top.length;i++){
+     const j=(i+1)%top.length;
+     face([top[i],top[j],bottom[j],bottom[i]],level===0?C:D,.18+.17*cos((i+.5)*tau/40+yaw));
+   }
+   for(let i=-1;i<=1;i++){
+     orb([120*sin(i*.19),y,120*cos(i*.19)],6,i===1&&level!==0?C:W);
+   }
+   const eyeY=850*sin(tilt);
+   if(eyeY<y-34||eyeY>y+34){
+     face(eyeY<y?top:bottom,level===0?'#ff946b':'#686973');
+     queue[queue.length-1][0]+=200;
+   }
+   for(let i=start;i<queue.length;i++)queue[i][0]+=level*Math.sign(sin(tilt))*500;
+ }
+}
+function classification(){
+ // Two clusters separated by a dashed boundary, as on the IMLC certificate.
+ for(const side of [-1,1]){
+   rod([side*143,-143,0],[side*143,143,0],G,5);
+   rod([-143,side*143,0],[143,side*143,0],G,5);
+   const samples=[[94,92,18],[13,102,-18],[96,24,18],[38,43,-14],[103,-43,0]];
+   samples.forEach(([x,y,z],i)=>orb([side*x,side*y,side*z+8*sin(t+i)],17,side<0?W:C));
+ }
+ for(let i=-120;i<120;i+=32)rod([i,-i,0],[i+15,-i-15,0],W,5);
+}
 function build(){
+ if(scene==='database')database();
+ if(scene==='imlc')classification();
  if(scene==='cube'){
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
  const gap=78+4*(1+sin(t*1.5));box(i*gap,j*gap,k*gap,75,75,75,['#cd3530',C,'#16bc88','#4279fc',W,'#ffca39'])
